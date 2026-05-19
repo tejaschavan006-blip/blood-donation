@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urgent Blood Request</title>
+    <style>
+        :root {
+            --primary-red: #ff4d4d;
+            --dark-grey: #333;
+        }
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f4f4; display: flex; justify-content: center; padding: 20px; }
+        
+        .form-container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 500px;
+            border-top: 8px solid var(--primary-red);
+        }
+
+        h2 { color: var(--primary-red); text-align: center; margin-bottom: 5px; }
+        p { text-align: center; color: #666; font-size: 14px; margin-bottom: 25px; }
+
+        .input-group { margin-bottom: 20px; }
+        label { display: block; font-weight: bold; margin-bottom: 8px; color: var(--dark-grey); }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        input:focus, select:focus { border-color: var(--primary-red); outline: none; }
+
+        /* Interactive Blood Group Chips */
+        .blood-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .blood-grid input { display: none; }
+        .blood-grid label {
+            background: #f0f0f0;
+            padding: 10px;
+            text-align: center;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid #ddd;
+        }
+
+        .blood-grid input:checked + label {
+            background: var(--primary-red);
+            color: white;
+            border-color: var(--primary-red);
+        }
+
+        .submit-btn {
+            background: var(--primary-red);
+            color: white;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover { background: #e60000; transform: translateY(-2px); }
+    </style>
+</head>
+<body>
+
+<div class="form-container">
+    <h2>🩸 Urgent Request</h2>
+    <p>Zaroori jaankari bharein taaki donor turant mil sakein.</p>
+
+    <form action="#">
+        <label>Blood Group Chuniye:</label>
+        <div class="blood-grid">
+            <input type="radio" name="blood" id="ap" value="A+"><label for="ap">A+</label>
+            <input type="radio" name="blood" id="an" value="A-"><label for="an">A-</label>
+            <input type="radio" name="blood" id="bp" value="B+"><label for="bp">B+</label>
+            <input type="radio" name="blood" id="bn" value="B-"><label for="bn">B-</label>
+            <input type="radio" name="blood" id="op" value="O+"><label for="op">O+</label>
+            <input type="radio" name="blood" id="on" value="O-"><label for="on">O-</label>
+            <input type="radio" name="blood" id="abp" value="AB+"><label for="abp">AB+</label>
+            <input type="radio" name="blood" id="abn" value="AB-"><label for="abn">AB-</label>
+        </div>
+
+        <div class="input-group">
+            <label>Patient ka Naam:</label>
+            <input type="text" placeholder="Naam likhein..." required>
+        </div>
+
+        <div class="input-group">
+            <label>Hospital ka Address / City:</label>
+            <textarea rows="2" placeholder="Kahan blood chahiye? (Location)" required></textarea>
+        </div>
+
+        <div class="input-group">
+            <label>Mobile Number:</label>
+            <input type="tel" placeholder="Contact number..." required>
+        </div>
+
+        <button type="submit" class="submit-btn">Post Request</button>
+    </form>
+</div>
+
+</body>
+</html>
